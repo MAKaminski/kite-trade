@@ -1,0 +1,208 @@
+# Polygon Trading System
+
+A real-time QQQ trading system that monitors SMA/VWAP crossovers and generates trading signals using Polygon.io data. The system provides comprehensive monitoring, automatic service management, and secure credential handling.
+
+## 🚨 Security Notice
+
+**CRITICAL**: This system handles financial data and API credentials. Please read [SECURITY.md](SECURITY.md) before proceeding.
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Python 3.10+
+- Polygon.io API key
+- macOS/Linux/Windows
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <your-repo-url>
+   cd polygon
+   ```
+
+2. **Set up virtual environment**
+   ```bash
+   python3 -m venv venv_py310
+   source venv_py310/bin/activate  # On Windows: venv_py310\Scripts\activate
+   ```
+
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Configure environment variables**
+   ```bash
+   # Copy the example configuration
+   cp .env.example .env
+   
+   # Edit .env with your actual API key
+   nano .env  # or use your preferred editor
+   ```
+
+5. **Set your Polygon API key**
+   ```bash
+   # In .env file, replace:
+   POLYGON_API_KEY=your_actual_api_key_here
+   ```
+
+### Running the System
+
+#### Single Terminal Mode
+```bash
+python3 src/main.py
+```
+
+#### Multi-Terminal Debug Mode
+```bash
+python3 src/launchers/multi_terminal_launcher.py
+```
+
+#### Security Check
+```bash
+python3 security_check.py
+```
+
+## 🏗️ Architecture
+
+### Core Services
+- **PolygonDownloader**: Real-time data collection from Polygon.io
+- **Sqlite3Normalizer**: Database normalization and storage
+- **CrossOverDetector**: SMA/VWAP crossover detection
+- **TradeSignalGenerator**: Trading signal generation
+- **ServiceMonitor**: System health monitoring and metrics
+
+### Execution Modes
+- **Continuous**: Real-time processing (default, 0.1s intervals)
+- **Interval**: Time-based execution (configurable intervals)
+- **Ad-hoc**: On-demand processing
+
+### Monitoring & Observability
+- Real-time service health tracking
+- Performance metrics and response times
+- Error logging and recovery
+- System resource usage monitoring
+- Thread visibility and management
+
+## 📊 Configuration
+
+### Environment Variables
+All configuration is managed through environment variables. See `.env.example` for available options.
+
+### Key Settings
+- `POLYGON_API_KEY`: Your Polygon.io API key (required)
+- `TICKER`: Stock symbol to monitor (default: QQQ)
+- `TIMESPAN`: Data granularity (default: minute)
+- `SMA_WINDOW`: Simple Moving Average period (default: 9)
+- `DATABASE_PATH`: Database file location (default: data.db)
+- `DEFAULT_EXECUTION_MODE`: Service execution pattern (default: continuous)
+
+### Trading Configuration
+- `STOP_LOSS_PERCENTAGE`: Stop loss threshold (default: 200%)
+- `TAKE_PROFIT_PERCENTAGE`: Take profit threshold (default: 50%)
+- `API_RATE_LIMIT_DELAY`: API call delay (default: 0.1s)
+- `API_MAX_RETRIES`: Maximum retry attempts (default: 3)
+
+## 🔒 Security Features
+
+- **No hardcoded credentials** in source code
+- **Environment variable** configuration with `.env` files
+- **Comprehensive .gitignore** to prevent accidental commits
+- **Security documentation** in SECURITY.md
+- **Automated security checks** with `security_check.py`
+- **Credential validation** and error handling
+
+## 📁 Project Structure
+
+```
+polygon/
+├── src/
+│   ├── settings/         # Configuration management (environment-based)
+│   ├── services/         # Core trading services
+│   ├── monitors/         # System monitoring and health checks
+│   ├── launchers/        # Service launchers (single/multi-terminal)
+│   ├── trading/          # Trading logic and signal generation
+│   ├── utils/            # Utility functions and decorators
+│   └── main.py           # Main orchestrator
+├── .env                  # Environment variables (not in git)
+├── .env.example          # Configuration template
+├── .gitignore            # Git exclusions
+├── SECURITY.md           # Security guidelines
+├── ARCHITECTURE.md       # System architecture documentation
+├── security_check.py     # Security validation script
+└── requirements.txt      # Python dependencies
+```
+
+## 🚨 Important Security Notes
+
+1. **NEVER commit `.env` files** to version control
+2. **NEVER commit database files** (`.db` files)
+3. **NEVER commit health reports** or monitoring data
+4. **Always use environment variables** for sensitive data
+5. **Read SECURITY.md** for complete guidelines
+6. **Run security_check.py** before any commits
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+#### "Required environment variable POLYGON_API_KEY is not set"
+- Ensure you have created a `.env` file
+- Verify the API key is set correctly
+- Check that the `.env` file is in the project root
+- Ensure `python-dotenv` is installed
+
+#### Database connection errors
+- Verify `DATABASE_PATH` in your `.env` file
+- Ensure the directory is writable
+- Check file permissions
+- Verify database file exists
+
+#### API rate limiting
+- Adjust `API_RATE_LIMIT_DELAY` in `.env`
+- Monitor your Polygon.io usage limits
+- Consider upgrading your API plan if needed
+
+#### Import errors
+- Ensure virtual environment is activated
+- Check that all dependencies are installed
+- Verify Python path includes `src/` directory
+
+## 📈 Monitoring & Observability
+
+The system includes comprehensive monitoring:
+- **Real-time service health** tracking with status updates
+- **Performance metrics** including response times and success rates
+- **Error logging** with detailed error tracking and recovery
+- **System resource usage** monitoring (CPU, memory, threads)
+- **Database size** and performance metrics
+- **Service uptime** and operational statistics
+
+## 🔄 Development Workflow
+
+1. **Security First**: Review SECURITY.md before making changes
+2. **Environment Setup**: Use `.env` for all configuration
+3. **Testing**: Test changes without exposing real credentials
+4. **Security Check**: Run `security_check.py` before commits
+5. **Documentation**: Update relevant documentation files
+
+## 🤝 Contributing
+
+1. **Security First**: Review SECURITY.md before making changes
+2. **No Credentials**: Never commit API keys or sensitive data
+3. **Environment Variables**: Use environment variables for all configuration
+4. **Testing**: Test changes without exposing real credentials
+5. **Documentation**: Update README.md, ARCHITECTURE.md, and context.md
+
+## 📄 License
+
+[Your License Here]
+
+## 📞 Support
+
+For security issues, please review SECURITY.md and contact the security team.
+
+---
+
+**Remember**: Security is everyone's responsibility. When in doubt, ask before committing sensitive information.

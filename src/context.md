@@ -1,39 +1,49 @@
-# Cursor Development Context & Preferences
+# Polygon Trading System Development Context & Preferences
 
 ## 🎯 **Core Development Principles**
 
-### **1. Modularity First**
+### **1. Security First**
+- **NEVER** hardcode API keys, passwords, or tokens
+- Use environment variables for all sensitive configuration
+- Follow SECURITY.md guidelines strictly
+- All credentials must be in `.env` files (never committed)
+
+### **2. Modularity First**
 - Functions should be as modular as possible
 - Single responsibility principle for each function
 - Clear separation of concerns between services
+- Services should be independently testable
 
-### **2. Loop-First Approach**
+### **3. Loop-First Approach**
 - Favor loops over complex conditional logic
 - Use iterative processing where possible
 - Prefer `for` and `while` loops for data processing
+- Batch processing for efficiency
 
-### **3. Constants Management**
-- All constants should be defined in a specified constants file
+### **4. Constants Management**
+- All constants defined in `src/settings/constants.py`
 - No magic numbers or hardcoded values in functions
-- Centralized configuration management
+- Centralized configuration management via environment variables
+- Use `get_env_var()` function for all configuration
 
-### **4. Service Architecture**
+### **5. Service Architecture**
 - Identify specific services that will run
 - Define execution basis:
-  - **Continuous**: Real-time, no delays
+  - **Continuous**: Real-time, no delays (default)
   - **Interval**: Time-based execution (e.g., every 60 seconds)
   - **Ad-hoc**: On-demand execution
 
-### **5. Logging Philosophy**
+### **6. Logging Philosophy**
 - **Default to minimal logging**
 - Only log essential information
-- Use clear, concise log messages
+- Use clear, concise log messages with symbols (✓, ✗, ℹ)
 - Avoid verbose output unless debugging
 
-### **6. Launcher Behavior**
+### **7. Launcher Behavior**
 - **Automatically launch** without user interaction
 - No manual mode selection unless explicitly requested
 - Default to continuous mode for production use
+- Support both single and multi-terminal modes
 
 ## 🔧 **Implementation Guidelines**
 
@@ -65,9 +75,9 @@ if condition_a and condition_b or (condition_c and not condition_d):
 
 ### **Constants Management**
 ```python
-# ✅ Good: Centralized constants
-from config import (
-    API_KEY,
+# ✅ Good: Environment-based constants
+from settings.constants import (
+    POLYGON_API_KEY,
     DATABASE_PATH,
     PROCESSING_INTERVAL,
     LOG_LEVEL
@@ -75,7 +85,7 @@ from config import (
 
 # ❌ Avoid: Hardcoded values
 def process_data():
-    api_key = "hardcoded_key"  # Bad
+    api_key = "hardcoded_key"  # Bad - Security risk!
     interval = 60  # Magic number
 ```
 
@@ -86,7 +96,7 @@ class ContinuousService:
     def run(self):
         while True:
             self.process()
-            time.sleep(0.1)  # Minimal delay
+            time.sleep(CONTINUOUS_INTERVAL)  # From constants
 
 # Interval Service  
 class IntervalService:
@@ -101,14 +111,17 @@ class AdhocService:
         self.process()  # Run once
 ```
 
-## 📁 **File Structure Preferences**
+## 📁 **Current File Structure**
 ```
 src/
-├── config/           # Constants and configuration
+├── settings/         # Constants and configuration (environment-based)
 ├── services/         # Modular service classes
-├── utils/           # Utility functions
-├── main.py          # Auto-launching orchestrator
-└── context.md       # This file
+├── monitors/         # System monitoring and health checks
+├── launchers/        # Service launchers (single/multi-terminal)
+├── trading/          # Trading logic and signal generation
+├── utils/            # Utility functions and decorators
+├── main.py           # Auto-launching orchestrator
+└── context.md        # This file
 ```
 
 ## 🚀 **Auto-Launch Requirements**
@@ -117,12 +130,14 @@ src/
 - Minimal user interaction required
 - Graceful error handling and recovery
 - Clean shutdown on Ctrl+C
+- Support for both single and multi-terminal debugging
 
 ## 📝 **Logging Standards**
 ```python
-# ✅ Minimal logging
-print("✓ Data processed")
-print("✗ Error occurred")
+# ✅ Minimal logging with symbols
+print("✓ Data processed successfully")
+print("✗ Error occurred during processing")
+print("ℹ Starting data collection cycle")
 
 # ❌ Verbose logging  
 print("Processing data chunk with ID 12345 at timestamp 2025-01-17 14:30:25")
@@ -139,12 +154,25 @@ for record in database_records:
 while True:
     collect_data()
     analyze_data()
-    time.sleep(interval)
+    time.sleep(CONTINUOUS_INTERVAL)
 
 # Batch processing loops
 for batch in data_batches:
     process_batch(batch)
     store_results(batch)
 ```
+
+## 🔒 **Security Requirements**
+- All API keys must come from environment variables
+- Use `.env` files for local configuration (never committed)
+- Database files should not be committed to version control
+- Health reports and monitoring data should not be committed
+- Run `security_check.py` before any commits
+
+## 🧪 **Testing & Development**
+- Use `TEST_MODE=true` in `.env` for development
+- Mock API responses when `MOCK_API_RESPONSES=true`
+- Test database should be separate from production
+- All services should be independently testable
 
 This context should guide all future development decisions in this project.

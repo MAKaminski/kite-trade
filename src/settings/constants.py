@@ -6,6 +6,10 @@ All configuration values should be defined here
 
 import os
 from typing import Optional
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 def get_env_var(key: str, default: Optional[str] = None, required: bool = False) -> str:
     """Get environment variable with proper error handling"""

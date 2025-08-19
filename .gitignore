@@ -60,3 +60,31 @@ Thumbs.db
 data.db
 health_report_*.json
 *.db
+
+# API keys and credentials
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
+credentials.json
+config.json
+
+# Health reports and monitoring data
+health_report_*.json
+monitoring_*.json
+system_status_*.json
+
+# Cache files
+.cache/
+.cache_ggshield
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
