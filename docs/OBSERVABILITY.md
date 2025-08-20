@@ -342,21 +342,21 @@ logger.info("🔐 Service accessed", extra_data={
 - **Histogram Buckets**: Optimized for trading system requirements
 - **Label Cardinality**: Controlled to prevent metric explosion
 
-### Log Aggregation
-- **Grafana Loki**: Centralized log storage and querying
-- **Structured Logging**: JSON format with consistent schema
-- **Log Levels**: DEBUG, INFO, WARNING, ERROR, CRITICAL
-- **Log Retention**: 30 days for production, 7 days for development
+### Metrics Collection
+- **Prometheus Integration**: Native Prometheus metrics collection
+- **Custom Metrics**: Application-specific business metrics
+- **Histogram Buckets**: Optimized for trading system requirements
+- **Label Cardinality**: Controlled to prevent metric explosion
 
 ### Monitoring Stack
-- **Grafana Cloud**: Hosted monitoring and alerting
+- **Grafana**: Dashboard visualization and alerting
 - **Prometheus**: Metrics collection and storage
-- **Loki**: Log aggregation and querying
 - **Alertmanager**: Alert routing and notification
+- **Local Metrics Server**: HTTP endpoints for Prometheus scraping
 
 ### Data Retention
 - **Metrics**: 15 days high resolution, 1 year low resolution
-- **Logs**: 30 days for production systems
+- **Local Logs**: 30 days for production systems
 - **Backup**: Daily backups with 7-day retention
 
 ## 📚 Best Practices
@@ -423,7 +423,7 @@ python3 src/main.py
 - **Quarterly**: Review and update observability strategy
 
 ### Troubleshooting
-- **Log Analysis**: Use Grafana Loki queries for debugging
+- **Log Analysis**: Use local log files for debugging
 - **Metric Investigation**: Use Prometheus queries for performance analysis
 - **Dashboard Debugging**: Verify data sources and query syntax
 
@@ -431,6 +431,40 @@ python3 src/main.py
 - Update this document when adding new metrics or logs
 - Document any changes to alert thresholds or dashboard configurations
 - Maintain runbooks for common operational procedures
+
+## 📊 Grafana Dashboard Import
+
+**Automated Import Process**: All 6 Grafana dashboards can now be imported automatically!
+
+### 🚀 **One-Command Import**
+```bash
+# Import all dashboards automatically
+./scripts/import_dashboards.sh
+
+# Or run the Python script directly
+python3 scripts/import_all_dashboards.py
+```
+
+### 📋 **Available Dashboards**
+1. **Professional Dashboard** - Comprehensive system overview
+2. **Trading System Dashboard** - Real-time QQQ trading monitoring  
+3. **Trading Signals Dashboard** - Signal analysis and performance
+4. **API Monitoring Dashboard** - Polygon.io API performance
+5. **Basic Logs Dashboard** - Simple log monitoring
+6. **Simple Logs Dashboard** - Log debugging and analysis
+
+### ⚙️ **Prerequisites**
+Set these environment variables:
+```bash
+export GRAFANA_URL=https://your-instance.grafana.net
+export GRAFANA_API_KEY=your_api_key_here
+```
+
+### 🔄 **Features**
+- **Automatic Import**: Imports all 6 dashboards in priority order
+- **Smart Updates**: Updates existing dashboards instead of creating duplicates
+- **Error Handling**: Comprehensive error reporting and retry logic
+- **Progress Tracking**: Real-time import status and results
 
 ---
 

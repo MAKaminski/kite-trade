@@ -10,8 +10,15 @@ import sqlite3
 from datetime import datetime, timedelta
 from collections import defaultdict
 
+# Add src directory to path for imports
+import sys
+import os
+src_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if src_dir not in sys.path:
+    sys.path.insert(0, src_dir)
+
 # Import constants
-from settings import DATABASE_PATH
+from settings.constants import DATABASE_PATH
 
 class StandaloneMonitor:
     """Standalone service monitoring dashboard"""

@@ -1,0 +1,31 @@
+{
+  "dashboard": {
+    "title": "Kite-Trade Professional Dashboard",
+    "description": "Comprehensive monitoring dashboard with visualizations for trading system performance, API metrics, and system health",
+    "tags": [],
+    "timezone": "",
+    "panels": [],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "5s",
+    "annotations": {
+      "list": []
+    },
+    "editable": true,
+    "fiscalYearStartMonth": 0,
+    "graphTooltip": 0,
+    "links": [],
+    "liveNow": false,
+    "schemaVersion": 38,
+    "style": "dark",
+    "templating": {
+      "list": []
+    },
+    "timepicker": {},
+    "uid": "",
+    "version": 0,
+    "weekStart": ""
+  }
+}

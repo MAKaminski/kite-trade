@@ -61,24 +61,31 @@ kite-trade/
 
 4. **Configure environment variables**
    ```bash
-   # Copy the example configuration
-   cp config/.env.example config/.env
+   # Copy the example configuration to the project root
+   cp .env.example .env
    
    # Edit .env with your actual API key
-   nano config/.env  # or use your preferred editor
+   nano .env  # or use your preferred editor
    ```
 
 5. **Set your Polygon API key**
    ```bash
-   # In config/.env file, replace:
+   # In the .env file (project root), replace:
    POLYGON_API_KEY=your_actual_api_key_here
    ```
+   
+   **Note**: The `.env` file must be in the project root directory (same level as README.md), not in the config/ subdirectory. The application validates all environment variables on startup and will provide helpful error messages if any issues are found.
 
 ### Running the System
 
-#### Single Terminal Mode
+#### Single Terminal Mode (Recommended)
 ```bash
-python3 src/main.py
+python3 main.py
+```
+
+#### Alternative: Direct Module Execution
+```bash
+python3 -m src.main
 ```
 
 #### Multi-Terminal Debug Mode
@@ -89,6 +96,34 @@ python3 src/launchers/multi_terminal_launcher.py
 #### Security Check
 ```bash
 python3 security_check.py
+```
+
+## ⚙️ Environment Configuration
+
+The system uses comprehensive environment variable validation with helpful error messages. All configuration is stored in a `.env` file in the project root.
+
+### Required Variables
+- `POLYGON_API_KEY`: Your Polygon.io API key (required)
+
+### Optional Variables with Validation
+- `TICKER`: Stock ticker to monitor (default: QQQ, valid: QQQ, SPY, AAPL, TSLA, NVDA)
+- `TIMESPAN`: Data timespan (default: minute, valid: minute, hour, day, week, month)
+- `SMA_WINDOW`: SMA calculation window (default: 9, range: 1-200)
+- `DEBUG_MODE`: Enable debug mode (default: false, accepts: true/false)
+- `API_RATE_LIMIT_DELAY`: API call delay in seconds (default: 0.1, range: 0.01-60.0)
+
+### Environment Validation
+The system automatically validates:
+- ✅ Required variables are present
+- ✅ Data types are correct (string, integer, float, boolean)
+- ✅ Values are within valid ranges
+- ✅ API key format is valid
+- ✅ Database directory is writable
+
+**Error Example:**
+```
+EnvironmentConfigError: Environment variable 'TICKER' has invalid value 'INVALID'. 
+Valid values are: QQQ, SPY, AAPL, TSLA, NVDA
 ```
 
 ## 🏗️ Architecture
@@ -195,10 +230,33 @@ polygon/
 - Monitor your Polygon.io usage limits
 - Consider upgrading your API plan if needed
 
+#### Environment configuration errors
+- **"Required environment variable POLYGON_API_KEY is not set"**:
+  - Ensure `.env` file exists in project root (not in config/ directory)
+  - Copy `.env.example` to `.env` and fill in your API key
+  - Check file permissions on `.env` file
+  
+- **"Environment variable has invalid value"**:
+  - Check the error message for valid values
+  - Ensure no extra spaces or quotes around values
+  - Boolean values should be: true/false, 1/0, yes/no, on/off
+  
+- **"POLYGON_API_KEY appears to be invalid"**:
+  - Verify your API key from Polygon.io dashboard
+  - Ensure the key is at least 10 characters long
+  - Check for typos or missing characters
+
 #### Import errors
-- Ensure virtual environment is activated
-- Check that all dependencies are installed
-- Verify Python path includes `src/` directory
+- **"attempted relative import with no known parent package"**:
+  - Use `python3 main.py` (recommended) instead of `python3 src/main.py`
+  - Or use `python3 -m src.main` for module execution
+  - Relative imports only work when running as a package, not as a script
+
+- **General import issues**:
+  - Ensure virtual environment is activated
+  - Check that all dependencies are installed
+  - Verify Python path includes `src/` directory
+  - If using relative imports, run from project root directory
 
 ## 📈 Monitoring & Observability
 

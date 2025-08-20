@@ -10,8 +10,15 @@ from datetime import datetime
 import pytz
 import time
 
+# Add src directory to path for imports
+import sys
+import os
+src_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if src_dir not in sys.path:
+    sys.path.insert(0, src_dir)
+
 # Import constants
-from config import (
+from settings.constants import (
     API_RATE_LIMIT_DELAY,
     API_MAX_RETRIES,
     TIMESPAN,

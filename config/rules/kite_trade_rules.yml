@@ -1,0 +1,46 @@
+groups:
+  - name: kite_trade_recording_rules
+    rules:
+      # API Success Rate
+      - record: api_success_rate
+        expr: rate(api_calls_total{status_code!~"5.."}[5m]) / rate(api_calls_total[5m])
+        
+      # Service Success Rate
+      - record: service_success_rate
+        expr: rate(service_calls_total{success="true"}[5m]) / rate(service_calls_total[5m])
+        
+      # API Error Rate
+      - record: api_error_rate
+        expr: rate(api_calls_total{status_code=~"4..|5.."}[5m]) / rate(api_calls_total[5m])
+        
+      # Service Error Rate
+      - record: service_error_rate
+        expr: rate(service_calls_total{success="false"}[5m]) / rate(service_calls_total[5m])
+        
+      # 95th Percentile API Response Time
+      - record: api_response_time_95th_percentile
+        expr: histogram_quantile(0.95, rate(api_response_time_seconds_bucket[5m]))
+        
+      # 95th Percentile Service Execution Time
+      - record: service_execution_time_95th_percentile
+        expr: histogram_quantile(0.95, rate(service_execution_time_seconds_bucket[5m]))
+        
+      # Signal Generation Rate (5-minute window)
+      - record: trade_signals_rate_5m
+        expr: rate(trade_signals_total[5m])
+        
+      # Data Freshness Alert
+      - record: data_freshness_alert
+        expr: time() - data_freshness_seconds > 60
+        
+      # Memory Usage Percentage
+      - record: memory_usage_percent
+        expr: (memory_usage_bytes / memory_total_bytes) * 100
+        
+      # CPU Usage Percentage
+      - record: cpu_usage_percent
+        expr: cpu_usage_seconds_total / cpu_total_seconds_total * 100
+        
+      # Database Query Performance
+      - record: database_query_95th_percentile
+        expr: histogram_quantile(0.95, rate(database_query_duration_seconds_bucket[5m]))

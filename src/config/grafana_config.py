@@ -58,12 +58,12 @@ class GrafanaConfig:
         print("   GRAFANA_URL=https://your-instance.grafana.net")
         print("   GRAFANA_API_KEY=your_api_key_here")
         print("\n📊 Features you'll get:")
-        print("   • Real-time log monitoring")
+        print("   • Real-time metrics monitoring")
         print("   • API performance tracking")
         print("   • Trade signal dashboards")
         print("   • System health monitoring")
         print("   • Alert notifications")
-        print("   • Historical log analysis")
+        print("   • Historical metrics analysis")
 
 # Global configuration instance
 grafana_config = GrafanaConfig()

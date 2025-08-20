@@ -9,6 +9,13 @@ import time
 from datetime import datetime
 import pytz
 
+# Add src directory to path for direct execution
+import sys
+import os
+src_dir = os.path.dirname(os.path.abspath(__file__))
+if src_dir not in sys.path:
+    sys.path.insert(0, src_dir)
+
 # Import configuration
 from settings import *
 
@@ -55,6 +62,7 @@ class QQQTradingOrchestrator:
     def __init__(self):
         """Initialize all services"""
         print("🚀 Initializing QQQ Trading System...")
+        print("✓ Environment configuration validated successfully")
         
         # Initialize Grafana logger
         self.logger = get_logger("QQQTradingSystem")

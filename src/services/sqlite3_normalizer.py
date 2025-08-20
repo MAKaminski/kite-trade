@@ -7,8 +7,15 @@ Handles data normalization and storage in SQLite3 database
 import sqlite3
 from datetime import datetime
 
+# Add src directory to path for imports
+import sys
+import os
+src_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if src_dir not in sys.path:
+    sys.path.insert(0, src_dir)
+
 # Import constants
-from config import (
+from settings.constants import (
     BATCH_SIZE_SMALL,
     DATABASE_CLEANUP_INTERVAL,
     MAX_DATABASE_SIZE_MB
@@ -18,7 +25,7 @@ class Sqlite3Normalizer:
     """Service for normalizing and storing data in SQLite3"""
     
     def __init__(self, db_path: str = None):
-        from config import DATABASE_PATH
+        from settings.constants import DATABASE_PATH
         self.db_path = db_path or DATABASE_PATH
         self.record_count = 0
         self.init_database()

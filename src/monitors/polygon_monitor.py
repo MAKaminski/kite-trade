@@ -9,8 +9,15 @@ import time
 import sqlite3
 from datetime import datetime, timedelta
 
+# Add src directory to path for imports
+import sys
+import os
+src_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if src_dir not in sys.path:
+    sys.path.insert(0, src_dir)
+
 # Import constants
-from settings import DATABASE_PATH, TICKER
+from settings.constants import DATABASE_PATH, TICKER
 
 class PolygonAPIMonitor:
     """Focused monitor for Polygon API operations"""

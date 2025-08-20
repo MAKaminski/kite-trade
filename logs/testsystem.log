@@ -58,3 +58,11 @@
 2025-08-19 17:21:31,834 - TestSystem - INFO - API /test/endpoint GET - 200 (0.150s)
 2025-08-19 17:21:32,143 - TestSystem - INFO - Performance: test_operation took 0.250s
 2025-08-19 17:21:32,439 - TestSystem - INFO - Trade Signal: BUY QQQ @ $150.25 (confidence: 85.00%)
+2025-08-19 22:37:28,238 - TestSystem - INFO - ✅ Grafana Cloud connection established
+2025-08-19 22:37:28,241 - TestSystem - INFO - 🚀 Test system starting up
+2025-08-19 22:37:28,571 - TestSystem - INFO - 📊 Sending test metrics
+2025-08-19 22:37:28,906 - TestSystem - WARNING - ⚠️ Test warning message
+2025-08-19 22:37:29,203 - TestSystem - ERROR - ❌ Test error message
+2025-08-19 22:37:29,495 - TestSystem - INFO - API /test/endpoint GET - 200 (0.150s)
+2025-08-19 22:37:29,836 - TestSystem - INFO - Performance: test_operation took 0.250s
+2025-08-19 22:37:30,141 - TestSystem - INFO - Trade Signal: BUY QQQ @ $150.25 (confidence: 85.00%)

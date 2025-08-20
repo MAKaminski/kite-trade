@@ -5,29 +5,145 @@ All configuration values should be defined here
 """
 
 import os
-from typing import Optional
+from typing import Optional, Union, List
 from dotenv import load_dotenv
 
 # Load environment variables from .env file
 load_dotenv()
 
-def get_env_var(key: str, default: Optional[str] = None, required: bool = False) -> str:
-    """Get environment variable with proper error handling"""
+class EnvironmentConfigError(Exception):
+    """Custom exception for environment configuration errors"""
+    pass
+
+def get_env_var(
+    key: str, 
+    default: Optional[str] = None, 
+    required: bool = False,
+    var_type: type = str,
+    valid_values: Optional[List[str]] = None,
+    min_value: Optional[Union[int, float]] = None,
+    max_value: Optional[Union[int, float]] = None
+) -> Union[str, int, float, bool]:
+    """
+    Get environment variable with comprehensive validation
+    
+    Args:
+        key: Environment variable name
+        default: Default value if not set
+        required: Whether the variable is required
+        var_type: Expected type (str, int, float, bool)
+        valid_values: List of valid string values
+        min_value: Minimum value for numeric types
+        max_value: Maximum value for numeric types
+    
+    Returns:
+        Parsed and validated environment variable value
+    
+    Raises:
+        EnvironmentConfigError: If validation fails
+    """
     value = os.getenv(key, default)
+    
+    # Check if required variable is missing
     if required and not value:
-        raise ValueError(f"Required environment variable {key} is not set")
-    return value
+        raise EnvironmentConfigError(
+            f"Required environment variable '{key}' is not set. "
+            f"Please check your .env file in the project root directory. "
+            f"You can copy .env.example to .env and fill in the values."
+        )
+    
+    if value is None:
+        return None
+        
+    # Type conversion and validation
+    try:
+        if var_type == bool:
+            converted_value = value.lower() in ('true', '1', 'yes', 'on')
+        elif var_type == int:
+            converted_value = int(value)
+        elif var_type == float:
+            converted_value = float(value)
+        else:
+            converted_value = str(value)
+            
+    except ValueError as e:
+        raise EnvironmentConfigError(
+            f"Environment variable '{key}' has invalid value '{value}'. "
+            f"Expected type: {var_type.__name__}. Error: {e}"
+        )
+    
+    # Validate against allowed values
+    if valid_values and str(converted_value) not in valid_values:
+        raise EnvironmentConfigError(
+            f"Environment variable '{key}' has invalid value '{converted_value}'. "
+            f"Valid values are: {', '.join(valid_values)}"
+        )
+    
+    # Validate numeric ranges
+    if var_type in (int, float) and converted_value is not None:
+        if min_value is not None and converted_value < min_value:
+            raise EnvironmentConfigError(
+                f"Environment variable '{key}' value {converted_value} is below minimum {min_value}"
+            )
+        if max_value is not None and converted_value > max_value:
+            raise EnvironmentConfigError(
+                f"Environment variable '{key}' value {converted_value} is above maximum {max_value}"
+            )
+    
+    return converted_value
+
+def validate_api_key(api_key: str) -> bool:
+    """Validate Polygon API key format"""
+    if not api_key:
+        return False
+    # Basic validation - Polygon API keys are typically alphanumeric
+    return len(api_key) >= 10 and api_key.replace('_', '').isalnum()
+
+def validate_environment_config():
+    """Validate critical environment configuration on startup"""
+    errors = []
+    
+    # Validate API key format
+    try:
+        api_key = get_env_var('POLYGON_API_KEY', required=True)
+        if not validate_api_key(api_key):
+            errors.append(
+                "POLYGON_API_KEY appears to be invalid. "
+                "Please ensure you have a valid Polygon.io API key."
+            )
+    except EnvironmentConfigError as e:
+        errors.append(str(e))
+    
+    # Check database path is writable
+    try:
+        db_path = get_env_var('DATABASE_PATH', 'data.db')
+        db_dir = os.path.dirname(os.path.abspath(db_path))
+        if not os.path.exists(db_dir):
+            try:
+                os.makedirs(db_dir, exist_ok=True)
+            except PermissionError:
+                errors.append(f"Cannot create database directory: {db_dir}")
+        elif not os.access(db_dir, os.W_OK):
+            errors.append(f"Database directory is not writable: {db_dir}")
+    except Exception as e:
+        errors.append(f"Database path validation error: {e}")
+    
+    if errors:
+        error_msg = "Environment configuration errors:\n" + "\n".join(f"  - {error}" for error in errors)
+        raise EnvironmentConfigError(error_msg)
+    
+    return True
 
 ################################################################################################
 # API CONFIGURATION
 ################################################################################################
 # Load API key from environment variable - NEVER hardcode this!
 POLYGON_API_KEY = get_env_var('POLYGON_API_KEY', required=True)
-TICKER = get_env_var('TICKER', 'QQQ')
-TIMESPAN = get_env_var('TIMESPAN', 'minute')
-MULTIPLIER = int(get_env_var('MULTIPLIER', '1'))
-SMA_WINDOW = int(get_env_var('SMA_WINDOW', '9'))
-SERIES_TYPE = get_env_var('SERIES_TYPE', 'close')
+TICKER = get_env_var('TICKER', 'QQQ', valid_values=['QQQ', 'SPY', 'AAPL', 'TSLA', 'NVDA'])
+TIMESPAN = get_env_var('TIMESPAN', 'minute', valid_values=['minute', 'hour', 'day', 'week', 'month'])
+MULTIPLIER = get_env_var('MULTIPLIER', '1', var_type=int, min_value=1, max_value=100)
+SMA_WINDOW = get_env_var('SMA_WINDOW', '9', var_type=int, min_value=1, max_value=200)
+SERIES_TYPE = get_env_var('SERIES_TYPE', 'close', valid_values=['close', 'open', 'high', 'low'])
 
 ################################################################################################
 # DATABASE CONFIGURATION
@@ -50,14 +166,14 @@ DEFAULT_EXECUTION_MODE = get_env_var('DEFAULT_EXECUTION_MODE', EXECUTION_CONTINU
 # TIMING CONFIGURATION
 ################################################################################################
 # Intervals in seconds
-CONTINUOUS_INTERVAL = float(get_env_var('CONTINUOUS_INTERVAL', '0.1'))  # Minimal delay for continuous mode
-STANDARD_INTERVAL = int(get_env_var('STANDARD_INTERVAL', '60'))         # Standard 1-minute intervals
-CUSTOM_INTERVAL_MIN = int(get_env_var('CUSTOM_INTERVAL_MIN', '1'))     # Minimum custom interval
-CUSTOM_INTERVAL_MAX = int(get_env_var('CUSTOM_INTERVAL_MAX', '3600'))  # Maximum custom interval (1 hour)
+CONTINUOUS_INTERVAL = get_env_var('CONTINUOUS_INTERVAL', '0.1', var_type=float, min_value=0.01, max_value=10.0)
+STANDARD_INTERVAL = get_env_var('STANDARD_INTERVAL', '60', var_type=int, min_value=1, max_value=3600)
+CUSTOM_INTERVAL_MIN = get_env_var('CUSTOM_INTERVAL_MIN', '1', var_type=int, min_value=1, max_value=60)
+CUSTOM_INTERVAL_MAX = get_env_var('CUSTOM_INTERVAL_MAX', '3600', var_type=int, min_value=60, max_value=86400)
 
 # API rate limiting
-API_RATE_LIMIT_DELAY = float(get_env_var('API_RATE_LIMIT_DELAY', '0.1'))  # Delay between API calls
-API_MAX_RETRIES = int(get_env_var('API_MAX_RETRIES', '3'))                 # Maximum API retry attempts
+API_RATE_LIMIT_DELAY = get_env_var('API_RATE_LIMIT_DELAY', '0.1', var_type=float, min_value=0.01, max_value=60.0)
+API_MAX_RETRIES = get_env_var('API_MAX_RETRIES', '3', var_type=int, min_value=1, max_value=10)
 
 ################################################################################################
 # DATA PROCESSING
@@ -80,7 +196,8 @@ LOG_LEVEL_STANDARD = "standard"         # Standard logging
 LOG_LEVEL_VERBOSE = "verbose"           # Detailed logging for debugging
 
 # Default log level
-DEFAULT_LOG_LEVEL = get_env_var('DEFAULT_LOG_LEVEL', LOG_LEVEL_MINIMAL)
+DEFAULT_LOG_LEVEL = get_env_var('DEFAULT_LOG_LEVEL', LOG_LEVEL_MINIMAL, 
+                               valid_values=[LOG_LEVEL_MINIMAL, LOG_LEVEL_STANDARD, LOG_LEVEL_VERBOSE])
 
 # Log formats
 LOG_FORMAT_MINIMAL = "✓ {message}"      # Success messages
@@ -132,11 +249,15 @@ MAX_DATABASE_SIZE_MB = int(get_env_var('MAX_DATABASE_SIZE_MB', '100'))  # Maximu
 # DEVELOPMENT CONFIGURATION
 ################################################################################################
 # Debug settings
-DEBUG_MODE = get_env_var('DEBUG_MODE', 'false').lower() == 'true'
-DEBUG_LOG_LEVEL = get_env_var('DEBUG_LOG_LEVEL', LOG_LEVEL_VERBOSE)
-DEBUG_SKIP_API_CALLS = get_env_var('DEBUG_SKIP_API_CALLS', 'false').lower() == 'true'  # Skip actual API calls during development
+DEBUG_MODE = get_env_var('DEBUG_MODE', 'false', var_type=bool)
+DEBUG_LOG_LEVEL = get_env_var('DEBUG_LOG_LEVEL', LOG_LEVEL_VERBOSE, 
+                             valid_values=[LOG_LEVEL_MINIMAL, LOG_LEVEL_STANDARD, LOG_LEVEL_VERBOSE])
+DEBUG_SKIP_API_CALLS = get_env_var('DEBUG_SKIP_API_CALLS', 'false', var_type=bool)
 
 # Testing configuration
-TEST_MODE = get_env_var('TEST_MODE', 'false').lower() == 'true'
+TEST_MODE = get_env_var('TEST_MODE', 'false', var_type=bool)
 TEST_DATABASE_PATH = get_env_var('TEST_DATABASE_PATH', 'test_data.db')
-MOCK_API_RESPONSES = get_env_var('MOCK_API_RESPONSES', 'false').lower() == 'true'
+MOCK_API_RESPONSES = get_env_var('MOCK_API_RESPONSES', 'false', var_type=bool)
+
+# Run validation on import
+validate_environment_config()

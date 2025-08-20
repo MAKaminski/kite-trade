@@ -11,8 +11,15 @@ from datetime import datetime, timedelta
 from collections import defaultdict, deque
 import json
 
+# Add src directory to path for imports
+import sys
+import os
+src_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if src_dir not in sys.path:
+    sys.path.insert(0, src_dir)
+
 # Import constants
-from config import (
+from settings.constants import (
     LOG_LEVEL_MINIMAL,
     LOG_LEVEL_STANDARD,
     LOG_LEVEL_VERBOSE,
@@ -126,7 +133,7 @@ class ServiceMonitor:
     def _update_database_stats(self):
         """Update database statistics"""
         try:
-            from config import DATABASE_PATH
+            from settings.constants import DATABASE_PATH
             if os.path.exists(DATABASE_PATH):
                 self.system_stats['database_size'] = os.path.getsize(DATABASE_PATH) / 1024 / 1024  # MB
         except Exception as e:

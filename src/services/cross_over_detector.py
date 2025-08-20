@@ -7,8 +7,15 @@ Detects SMA vs VWAP crosses and manages cross over status
 import sqlite3
 from datetime import datetime
 
+# Add src directory to path for imports
+import sys
+import os
+src_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if src_dir not in sys.path:
+    sys.path.insert(0, src_dir)
+
 # Import constants
-from config import (
+from settings.constants import (
     BATCH_SIZE_SMALL,
     DATABASE_PATH
 )

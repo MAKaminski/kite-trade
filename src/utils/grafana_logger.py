@@ -105,11 +105,11 @@ class GrafanaLogger:
                 'Content-Type': 'application/json'
             }
             
-            # Send to Grafana Loki (log aggregation)
-            loki_url = f"{self.grafana_url}/loki/api/v1/push"
+            # Send to Grafana Cloud (metrics endpoint)
+            metrics_url = f"{self.grafana_url}/api/metrics"
             response = requests.post(
-                loki_url,
-                json={'streams': [{'stream': {'service': self.service_name}, 'values': [[str(int(time.time() * 1e9)), json.dumps(log_entry)]]}]},
+                metrics_url,
+                json=log_entry,
                 headers=headers,
                 timeout=30
             )
