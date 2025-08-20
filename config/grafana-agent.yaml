@@ -1,0 +1,50 @@
+server:
+  log_level: info
+
+logs:
+  configs:
+    - name: kite-trade-logs
+      positions:
+        filename: /tmp/positions.yaml
+      clients:
+        - url: https://kitetrade.grafana.net/loki/api/v1/push
+          authorization:
+            type: Bearer
+            credentials: glc_eyJvIjoiMTExNDk0NiIsIm4iOiJzdGFjay0xMzUyMTAzLWFsbG95LWtpdGUtdHJhZGUiLCJrIjoicDdSOEF3cFgwOFlqWjBRTDk0am4xNjNKIiwibSI6eyJyIjoicHJvZC11cy1lYXN0LTAifX0=
+          external_labels:
+            service: "kite-trade"
+            environment: "production"
+            host: "michaels-laptop"
+      scrape_configs:
+        - job_name: kite-trade-app-logs
+          static_configs:
+            - targets:
+                - localhost
+              labels:
+                job: kite-trade-app
+                __path__: logs/*.log
+          pipeline_stages:
+            - regex:
+                expression: '^(?P<timestamp>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d{3}) - (?P<service>\S+) - (?P<level>\S+) - (?P<message>.*)$'
+            - labels:
+                level:
+                service:
+            - timestamp:
+                source: timestamp
+                format: RFC3339Nano
+
+metrics:
+  configs:
+    - name: kite-trade-metrics
+      remote_write:
+        - url: https://kitetrade.grafana.net/api/prom/push
+          authorization:
+            type: Bearer
+            credentials: glc_eyJvIjoiMTExNDk0NiIsIm4iOiJzdGFjay0xMzUyMTAzLWFsbG95LWtpdGUtdHJhZGUiLCJrIjoicDdSOEF3cFgwOFlqWjBRTDk0am4xNjNKIiwibSI6eyJyIjoicHJvZC11cy1lYXN0LTAifX0=
+      scrape_configs:
+        - job_name: kite-trade-app
+          static_configs:
+            - targets: ['localhost:8000']
+              labels:
+                service: "kite-trade"
+                environment: "production"

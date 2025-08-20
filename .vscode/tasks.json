@@ -1,0 +1,205 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "🚀 Start Full Trading System",
+            "type": "shell",
+            "command": "cd ${workspaceFolder}/src && python3 auto_launch.py",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "new",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "Launch all 5 core services using the auto-launcher"
+        },
+        {
+            "label": "📊 Start Core Trading Services",
+            "type": "shell",
+            "command": "cd ${workspaceFolder}/src && python3 -c \"import sys; sys.path.append('.'); from services.polygon_downloader import PolygonDownloader; from services.cross_over_detector import CrossOverDetector; from services.trade_signal_generator import TradeSignalGenerator; print('Core trading services started')\"",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Start polygon downloader, crossover detector, and signal generator"
+        },
+        {
+            "label": "🔍 Start Monitoring Services",
+            "type": "shell",
+            "command": "cd ${workspaceFolder}/src && python3 -c \"import sys; sys.path.append('.'); from monitors.service_monitor import ServiceMonitor; from monitors.database_monitor import DatabaseMonitor; from monitors.standalone_monitor import StandaloneMonitor; print('Monitoring services started')\"",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Start service monitor, database monitor, and standalone monitor"
+        },
+        {
+            "label": "⚡ Start Data Pipeline",
+            "type": "shell",
+            "command": "cd ${workspaceFolder}/src && python3 -c \"import sys; sys.path.append('.'); from services.polygon_downloader import PolygonDownloader; from services.sqlite3_normalizer import SQLite3Normalizer; from monitors.database_monitor import DatabaseMonitor; print('Data pipeline services started')\"",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "new"
+            },
+            "problemMatcher": [],
+            "detail": "Start polygon downloader, data normalizer, and database monitor"
+        },
+        {
+            "label": "🧹 Clean Python Cache",
+            "type": "shell",
+            "command": "find ${workspaceFolder} -type d -name '__pycache__' -exec rm -rf {} + 2>/dev/null || true",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "silent",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": [],
+            "detail": "Remove all Python cache directories"
+        },
+        {
+            "label": "📋 Check Service Status",
+            "type": "shell",
+            "command": "ps aux | grep -E 'python3.*(main|polygon|cross|signal|normalizer)' | grep -v grep || echo 'No trading services running'",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": [],
+            "detail": "Check which trading services are currently running"
+        },
+        {
+            "label": "🖥️ Create Terminal for Main",
+            "type": "shell",
+            "command": "echo 'Main Orchestrator Terminal Ready'",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "new",
+                "group": "main"
+            },
+            "problemMatcher": [],
+            "detail": "Create a new terminal for the main orchestrator"
+        },
+        {
+            "label": "🖥️ Create Terminal for Polygon",
+            "type": "shell",
+            "command": "echo 'Polygon Downloader Terminal Ready'",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "new",
+                "group": "polygon"
+            },
+            "problemMatcher": [],
+            "detail": "Create a new terminal for the polygon downloader"
+        },
+        {
+            "label": "🖥️ Create Terminal for Crossover",
+            "type": "shell",
+            "command": "echo 'Cross Over Detector Terminal Ready'",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "new",
+                "group": "crossover"
+            },
+            "problemMatcher": [],
+            "detail": "Create a new terminal for the crossover detector"
+        },
+        {
+            "label": "🖥️ Create Terminal for Signal Generator",
+            "type": "shell",
+            "command": "echo 'Trade Signal Generator Terminal Ready'",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "new",
+                "group": "signal"
+            },
+            "problemMatcher": [],
+            "detail": "Create a new terminal for the trade signal generator"
+        },
+        {
+            "label": "🖥️ Create Terminal for Data Normalizer",
+            "type": "shell",
+            "command": "echo 'Data Normalizer Terminal Ready'",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "new",
+                "group": "normalizer"
+            },
+            "problemMatcher": [],
+            "detail": "Create a new terminal for the data normalizer"
+        },
+        {
+            "label": "🖥️ Create 5 Split Terminals for Services",
+            "type": "shell",
+            "command": "echo 'Creating 5 split terminals for services...'",
+            "group": "build",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "🖥️ Create Terminal for Main",
+                "🖥️ Create Terminal for Polygon",
+                "🖥️ Create Terminal for Crossover",
+                "🖥️ Create Terminal for Signal Generator",
+                "🖥️ Create Terminal for Data Normalizer"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": [],
+            "detail": "Create 5 split terminals within one debug session"
+        },
+        {
+            "label": "🖥️ Manual: Create Split Terminals",
+            "type": "shell",
+            "command": "echo 'Manual split terminal creation'",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": [],
+            "detail": "Manually create split terminals for services"
+        }
+    ]
+}

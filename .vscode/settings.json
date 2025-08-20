@@ -1,0 +1,57 @@
+{
+    "python.defaultInterpreterPath": "./venv_py310/bin/python",
+    "python.terminal.activateEnvironment": true,
+    "python.analysis.extraPaths": [
+        "./src"
+    ],
+    "python.linting.enabled": true,
+    "python.linting.pylintEnabled": false,
+    "python.linting.flake8Enabled": true,
+    "python.formatting.provider": "black",
+    "python.sortImports.args": [
+        "--profile",
+        "black"
+    ],
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.pyc": true,
+        "**/venv_py310": true,
+        "**/data": true
+    },
+    "search.exclude": {
+        "**/venv_py310": true,
+        "**/data": true,
+        "**/__pycache__": true
+    },
+    "debug.allowBreakpointsEverywhere": true,
+    "debug.showBreakpointsInOverviewRuler": true,
+    "debug.showInlineBreakpointCandidates": true,
+    "debug.console.closeOnEnd": false,
+    "debug.internalConsoleOptions": "openOnSessionStart",
+    "terminal.integrated.defaultProfile.osx": "zsh",
+    "terminal.integrated.allowChords": false,
+    "terminal.integrated.enableMultiLinePasteWarning": false,
+    "terminal.integrated.splitCwd": "workspaceRoot",
+    "terminal.integrated.tabs.enabled": true,
+    "terminal.integrated.tabs.focusMode": "singleClick",
+    "terminal.integrated.tabs.showActions": "always",
+    "terminal.integrated.enablePersistentSessions": false,
+    "terminal.integrated.persistentSessionReviveProcess": "never",
+    "terminal.integrated.splitTerminal": "workspaceRoot",
+    "debug.console.closeOnEnd": false,
+    "debug.console.historySuggestions": "top",
+    "debug.console.wordWrap": true,
+    "terminal.integrated.tabs.title": "${processName}",
+    "terminal.integrated.tabs.description": "${activeWorkspaceFolder}",
+    "terminal.integrated.tabs.focusMode": "singleClick",
+    "terminal.integrated.tabs.showActions": "always",
+    "terminal.integrated.tabs.hideCondition": "never",
+    "terminal.integrated.tabs.enabled": true,
+    "terminal.integrated.tabs.location": "left",
+    "terminal.integrated.tabs.width": 200,
+    "terminal.integrated.enablePersistentSessions": false,
+    "terminal.integrated.persistentSessionReviveProcess": "never",
+    "terminal.integrated.splitCwd": "workspaceRoot",
+    "terminal.integrated.allowChords": false,
+    "terminal.integrated.enableMultiLinePasteWarning": false
+}

@@ -1,0 +1,72 @@
+{
+  "dashboard": {
+    "title": "Kite-Trade Simple Logs Dashboard",
+    "description": "Simple dashboard showing logs from your trading system",
+    "tags": ["kite-trade", "logs", "simple"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "title": "Recent Logs",
+        "type": "logs",
+        "targets": [
+          {
+            "expr": "{service=\"QQQTradingSystem\"}",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "lineWidth": 1,
+              "fillOpacity": 10
+            }
+          }
+        },
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 0}
+      },
+      {
+        "title": "API Calls",
+        "type": "logs",
+        "targets": [
+          {
+            "expr": "{service=\"QQQTradingSystem\"} |= \"API GET\"",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "lineWidth": 1,
+              "fillOpacity": 10
+            }
+          }
+        },
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}
+      },
+      {
+        "title": "Performance Metrics",
+        "type": "logs",
+        "targets": [
+          {
+            "expr": "{service=\"QQQTradingSystem\"} |= \"Performance:\"",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "lineWidth": 1,
+              "fillOpacity": 10
+            }
+          }
+        },
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "5s"
+  }
+}

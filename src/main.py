@@ -18,6 +18,7 @@ from services.sqlite3_normalizer import Sqlite3Normalizer
 from services.cross_over_detector import CrossOverDetector
 from services.trade_signal_generator import TradeSignalGenerator
 from monitors.service_monitor import ServiceMonitor
+from utils.grafana_logger import get_logger
 
 ################################################################################################
 # UTILITY FUNCTIONS
@@ -54,6 +55,14 @@ class QQQTradingOrchestrator:
     def __init__(self):
         """Initialize all services"""
         print("🚀 Initializing QQQ Trading System...")
+        
+        # Initialize Grafana logger
+        self.logger = get_logger("QQQTradingSystem")
+        self.logger.info("🚀 QQQ Trading System starting up", extra_data={
+            "version": "1.0.0",
+            "environment": os.getenv('ENVIRONMENT', 'development'),
+            "ticker": TICKER
+        })
         
         # Initialize service monitor first
         self.monitor = ServiceMonitor(DEFAULT_LOG_LEVEL)
@@ -92,8 +101,16 @@ class QQQTradingOrchestrator:
             
             if vwap_data:
                 self.monitor.record_service_call("PolygonDownloader", True, vwap_response_time)
+                self.logger.api_call("/polygon/vwap", "GET", 200, vwap_response_time, extra_data={
+                    "ticker": TICKER,
+                    "data_points": len(vwap_data) if hasattr(vwap_data, '__len__') else 1
+                })
             else:
                 self.monitor.record_service_call("PolygonDownloader", False, vwap_response_time, "No VWAP data")
+                self.logger.api_call("/polygon/vwap", "GET", 404, vwap_response_time, extra_data={
+                    "ticker": TICKER,
+                    "error": "No VWAP data"
+                })
             
             sma_start_time = time.time()
             sma_data = self.downloader.get_sma_data(TICKER, SMA_WINDOW, TIMESPAN)

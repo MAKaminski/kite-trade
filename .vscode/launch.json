@@ -1,0 +1,292 @@
+{
+    "version": "0.2.0",
+    "comment": "Press F5 to see all available configurations. Use '🖥️ Enhanced Terminal Split Launcher (5 Services)' for named, colored terminals with localized logging.",
+    "configurations": [
+        {
+            "name": "🚀 SELECT SERVICE (Press F5)",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/main.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/src",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "args": [],
+            "presentation": {
+                "hidden": false,
+                "group": "selection",
+                "order": 0
+            },
+            "justMyCode": false,
+            "showReturnValue": true
+        },
+        {
+            "name": "🖥️ Enhanced Terminal Split Launcher (5 Services)",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/terminal_split_launcher.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src"
+            },
+            "args": [],
+            "presentation": {
+                "hidden": false,
+                "group": "enhanced-launcher",
+                "order": 1
+            },
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "justMyCode": false,
+            "showReturnValue": true
+        },
+        {
+            "name": "Launch Main",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/main.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src",
+                "SERVICE_ID": "main_orchestrator",
+                "TERMINAL_TITLE": "Main Orchestrator"
+            },
+            "args": [],
+            "presentation": {
+                "group": "main",
+                "order": 1
+            },
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Launch Polygon Monitor",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/monitors/polygon_monitor.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/src",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src",
+                "SERVICE_ID": "polygon_monitor",
+                "TERMINAL_TITLE": "Polygon Monitor"
+            },
+            "args": [],
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Launch Service Monitor",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/monitors/service_monitor.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/src",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src",
+                "SERVICE_ID": "service_monitor",
+                "TERMINAL_TITLE": "Service Monitor"
+            },
+            "args": [],
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Launch Trade Signal Generator",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/services/trade_signal_generator.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src",
+                "SERVICE_ID": "trade_signal_generator",
+                "TERMINAL_TITLE": "Trade Signal Generator"
+            },
+            "args": [],
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Launch Polygon Downloader",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/services/polygon_downloader.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src",
+                "SERVICE_ID": "polygon_downloader",
+                "TERMINAL_TITLE": "Polygon Downloader"
+            },
+            "args": [],
+            "presentation": {
+                "group": "polygon",
+                "order": 1
+            },
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Launch Cross Over Detector",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/services/cross_over_detector.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src",
+                "SERVICE_ID": "cross_over_detector",
+                "TERMINAL_TITLE": "Cross Over Detector"
+            },
+            "args": [],
+            "presentation": {
+                "group": "crossover",
+                "order": 1
+            },
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Launch Database Monitor",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/monitors/database_monitor.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/src",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src",
+                "SERVICE_ID": "database_monitor",
+                "TERMINAL_TITLE": "Database Monitor"
+            },
+            "args": [],
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Launch Standalone Monitor",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/monitors/standalone_monitor.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/src",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src",
+                "SERVICE_ID": "service_monitor",
+                "TERMINAL_TITLE": "Standalone Monitor"
+            },
+            "args": [],
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Launch Data Normalizer",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/services/sqlite3_normalizer.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src",
+                "SERVICE_ID": "data_normalizer",
+                "TERMINAL_TITLE": "Data Normalizer"
+            },
+            "args": [],
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "🚀 Launch All Services (Full System) - 5 Terminals",
+            "configurations": [
+                "Launch Main",
+                "Launch Polygon Downloader",
+                "Launch Cross Over Detector",
+                "Launch Trade Signal Generator",
+                "Launch Data Normalizer"
+            ],
+            "stopAll": true,
+            "presentation": {
+                "hidden": false,
+                "group": "trading-system",
+                "order": 1
+            }
+        },
+        {
+            "name": "🖥️ Single Debug Session + 5 Split Terminals",
+            "configurations": [
+                "Launch Main"
+            ],
+            "stopAll": true,
+            "preLaunchTask": "🖥️ Create 5 Split Terminals for Services",
+            "presentation": {
+                "hidden": false,
+                "group": "single-session",
+                "order": 0
+            }
+        },
+        {
+            "name": "🖥️ Multiple Debug Sessions - 5 Services",
+            "configurations": [
+                "Launch Main",
+                "Launch Polygon Downloader",
+                "Launch Cross Over Detector",
+                "Launch Trade Signal Generator",
+                "Launch Data Normalizer"
+            ],
+            "stopAll": true,
+            "presentation": {
+                "hidden": false,
+                "group": "multiple-sessions",
+                "order": 1
+            }
+        },
+
+        {
+            "name": "📊 Launch Core Trading Services",
+            "configurations": [
+                "Launch Polygon Downloader",
+                "Launch Cross Over Detector",
+                "Launch Trade Signal Generator"
+            ],
+            "stopAll": true,
+            "presentation": {
+                "hidden": false,
+                "group": "trading-system",
+                "order": 2
+            }
+        },
+        {
+            "name": "🔍 Launch Monitoring Services",
+            "configurations": [
+                "Launch Service Monitor",
+                "Launch Database Monitor",
+                "Launch Standalone Monitor"
+            ],
+            "stopAll": true,
+            "presentation": {
+                "hidden": false,
+                "group": "monitoring",
+                "order": 3
+            }
+        },
+        {
+            "name": "⚡ Launch Data Pipeline",
+            "configurations": [
+                "Launch Polygon Downloader",
+                "Launch Data Normalizer",
+                "Launch Database Monitor"
+            ],
+            "stopAll": true,
+            "presentation": {
+                "hidden": false,
+                "group": "data-pipeline",
+                "order": 4
+            }
+        }
+    ]
+}

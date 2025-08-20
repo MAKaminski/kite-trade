@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "nia": {
+      "command": "/Users/makaminski1337/Developer/polygon/venv_py310/bin/python",
+      "args": [
+        "-m",
+        "nia_mcp_server"
+      ],
+      "env": {
+        "NIA_API_KEY": "nk_5JjaWWwLxRuq9pK40ojrz7u3ugv0ZWX6",
+        "NIA_API_URL": "https://apigcp.trynia.ai/"
+      }
+    }
+  }
+}

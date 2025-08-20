@@ -1,0 +1,77 @@
+{
+  "dashboard": {
+    "title": "Kite-Trade Basic Logs",
+    "description": "Simple dashboard showing basic log data",
+    "tags": ["kite-trade", "basic", "logs"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "title": "All System Logs",
+        "type": "logs",
+        "targets": [
+          {
+            "expr": "{service=\"QQQTradingSystem\"}",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "lineWidth": 1,
+              "fillOpacity": 10
+            }
+          }
+        },
+        "gridPos": {"h": 20, "w": 24, "x": 0, "y": 0}
+      },
+      {
+        "title": "Log Count (Last Hour)",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "count_over_time({service=\"QQQTradingSystem\"} [1h])",
+            "legendFormat": "Total Logs"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "palette-classic"},
+            "mappings": [],
+            "thresholds": {
+              "steps": [
+                {"color": "red", "value": null},
+                {"color": "green", "value": 1}
+              ]
+            },
+            "unit": "short"
+          }
+        },
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 20}
+      },
+      {
+        "title": "Recent Error Logs",
+        "type": "logs",
+        "targets": [
+          {
+            "expr": "{service=\"QQQTradingSystem\"} |= \"ERROR\"",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "lineWidth": 1,
+              "fillOpacity": 10
+            }
+          }
+        },
+        "gridPos": {"h": 12, "w": 12, "x": 12, "y": 20}
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "10s"
+  }
+}

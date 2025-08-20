@@ -4,7 +4,34 @@ A real-time QQQ trading system that monitors SMA/VWAP crossovers and generates t
 
 ## 🚨 Security Notice
 
-**CRITICAL**: This system handles financial data and API credentials. Please read [SECURITY.md](SECURITY.md) before proceeding.
+**CRITICAL**: This system handles financial data and API credentials. Please read [docs/SECURITY.md](docs/SECURITY.md) before proceeding.
+
+## 📚 Documentation
+
+- **[docs/README.md](docs/README.md)** - Complete documentation index
+- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** - System architecture and design
+- **[docs/OBSERVABILITY.md](docs/OBSERVABILITY.md)** - Monitoring and metrics setup
+- **[docs/SECURITY.md](docs/SECURITY.md)** - Security considerations and best practices
+
+## 📁 Project Structure
+
+```
+kite-trade/
+├── README.md                 # Project overview (this file)
+├── docs/                     # Complete documentation
+├── config/                   # Configuration files and environment
+├── data/                     # Database files and Grafana dashboards
+├── scripts/                  # Setup and utility scripts
+├── src/                      # Source code
+├── logs/                     # Application logs
+└── venv_py310/              # Python virtual environment
+```
+
+### Directory Purposes
+- **`config/`** - Environment files, requirements, and project settings
+- **`data/`** - SQLite database and exported Grafana dashboards
+- **`scripts/`** - Setup tools and utility scripts
+- **`docs/`** - Comprehensive system documentation
 
 ## 🚀 Quick Start
 
@@ -18,7 +45,7 @@ A real-time QQQ trading system that monitors SMA/VWAP crossovers and generates t
 1. **Clone the repository**
    ```bash
    git clone <your-repo-url>
-   cd polygon
+   cd kite-trade
    ```
 
 2. **Set up virtual environment**
@@ -29,21 +56,21 @@ A real-time QQQ trading system that monitors SMA/VWAP crossovers and generates t
 
 3. **Install dependencies**
    ```bash
-   pip install -r requirements.txt
+   pip install -r config/requirements.txt
    ```
 
 4. **Configure environment variables**
    ```bash
    # Copy the example configuration
-   cp .env.example .env
+   cp config/.env.example config/.env
    
    # Edit .env with your actual API key
-   nano .env  # or use your preferred editor
+   nano config/.env  # or use your preferred editor
    ```
 
 5. **Set your Polygon API key**
    ```bash
-   # In .env file, replace:
+   # In config/.env file, replace:
    POLYGON_API_KEY=your_actual_api_key_here
    ```
 
@@ -66,6 +93,8 @@ python3 security_check.py
 
 ## 🏗️ Architecture
 
+For detailed architecture information, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ### Core Services
 - **PolygonDownloader**: Real-time data collection from Polygon.io
 - **Sqlite3Normalizer**: Database normalization and storage
@@ -79,6 +108,8 @@ python3 security_check.py
 - **Ad-hoc**: On-demand processing
 
 ### Monitoring & Observability
+For comprehensive monitoring setup, see [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md).
+
 - Real-time service health tracking
 - Performance metrics and response times
 - Error logging and recovery

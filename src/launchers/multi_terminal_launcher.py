@@ -13,7 +13,7 @@ import threading
 from pathlib import Path
 
 # Import constants
-from settings.constants import (
+from config.constants import (
     TICKER,
     DATABASE_PATH,
     DEFAULT_EXECUTION_MODE
