@@ -492710,3 +492710,693 @@ Press Ctrl+C to stop monitoring
 ================================================================================
 Press Ctrl+C to stop monitoring
 2025-08-19 22:31:43,675 - QQQTradingSystem - WARNING - ⚠️  Grafana log send failed: 200
+[3J[H[2J🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:31:45 | Runtime: 05:30:26
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 27.1 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 26s
+    Calls: 24460 | Success: 100.0%
+    Avg Response: 0.144s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 26s
+    Calls: 12230 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 26s
+    Calls: 12229 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 26s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ Sqlite3Normalizer: 1s ago
+  ✅ PolygonDownloader: 1s ago
+  ✅ CrossOverDetector: 2s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+  ✓ Cross over status saved: SMA BELOW VWAP
+    Current: SMA=$568.05 | VWAP=$571.59
+✓ Cycle 12230 | Elapsed: 330.4min
+2025-08-19 22:31:46,320 - QQQTradingSystem - INFO - API GET /polygon/vwap - 200 (0.175s)
+2025-08-19 22:31:46,627 - QQQTradingSystem - WARNING - ⚠️  Grafana log send failed: 200
+[3J[H[2J🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:31:47 | Runtime: 05:30:28
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 27.2 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 28s
+    Calls: 24462 | Success: 100.0%
+    Avg Response: 0.144s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 28s
+    Calls: 12231 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 28s
+    Calls: 12230 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 28s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ Sqlite3Normalizer: 0s ago
+  ✅ PolygonDownloader: 0s ago
+  ✅ CrossOverDetector: 1s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+  ✓ Cross over status saved: SMA BELOW VWAP
+    Current: SMA=$568.05 | VWAP=$571.59
+✓ Cycle 12231 | Elapsed: 330.4min
+2025-08-19 22:31:49,255 - QQQTradingSystem - INFO - API GET /polygon/vwap - 200 (0.160s)
+[3J[H[2J🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:31:49 | Runtime: 05:30:30
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 25.5 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 30s
+    Calls: 24463 | Success: 100.0%
+    Avg Response: 0.143s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 30s
+    Calls: 12231 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 30s
+    Calls: 12231 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 30s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ PolygonDownloader: 0s ago
+  ✅ CrossOverDetector: 0s ago
+  ✅ Sqlite3Normalizer: 2s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+2025-08-19 22:31:49,561 - QQQTradingSystem - WARNING - ⚠️  Grafana log send failed: 200
+[3J[H[2J🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:31:51 | Runtime: 05:30:32
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 27.5 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 32s
+    Calls: 24464 | Success: 100.0%
+    Avg Response: 0.143s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 32s
+    Calls: 12232 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 32s
+    Calls: 12231 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 32s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ Sqlite3Normalizer: 1s ago
+  ✅ PolygonDownloader: 1s ago
+  ✅ CrossOverDetector: 2s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+  ✓ Cross over status saved: SMA BELOW VWAP
+    Current: SMA=$568.05 | VWAP=$571.59
+✓ Cycle 12232 | Elapsed: 330.5min
+2025-08-19 22:31:52,338 - QQQTradingSystem - INFO - API GET /polygon/vwap - 200 (0.163s)
+2025-08-19 22:31:52,635 - QQQTradingSystem - WARNING - ⚠️  Grafana log send failed: 200
+[3J[H[2J[3J[H[2J🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:31:53 | Runtime: 05:30:34
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 25.6 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 34s
+    Calls: 24465 | Success: 100.0%
+    Avg Response: 0.143s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 34s
+    Calls: 12232 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 34s
+    Calls: 12232 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 34s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ PolygonDownloader: 1s ago
+  ✅ CrossOverDetector: 1s ago
+  ✅ Sqlite3Normalizer: 3s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:31:55 | Runtime: 05:30:36
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 27.7 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 36s
+    Calls: 24466 | Success: 100.0%
+    Avg Response: 0.153s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 36s
+    Calls: 12233 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 36s
+    Calls: 12232 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 36s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ Sqlite3Normalizer: 1s ago
+  ✅ PolygonDownloader: 1s ago
+  ✅ CrossOverDetector: 3s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+  ✓ Cross over status saved: SMA BELOW VWAP
+    Current: SMA=$568.05 | VWAP=$571.59
+✓ Cycle 12233 | Elapsed: 330.5min
+2025-08-19 22:31:56,375 - QQQTradingSystem - INFO - API GET /polygon/vwap - 200 (0.169s)
+2025-08-19 22:31:56,685 - QQQTradingSystem - WARNING - ⚠️  Grafana log send failed: 200
+[3J[H[2J[3J[H[2J🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:31:59 | Runtime: 05:30:40
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 27.0 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 40s
+    Calls: 24468 | Success: 100.0%
+    Avg Response: 0.153s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 40s
+    Calls: 12234 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 40s
+    Calls: 12233 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 40s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ Sqlite3Normalizer: 2s ago
+  ✅ PolygonDownloader: 2s ago
+  ✅ CrossOverDetector: 3s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:32:01 | Runtime: 05:30:42
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 27.3 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 42s
+    Calls: 24468 | Success: 100.0%
+    Avg Response: 0.153s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 42s
+    Calls: 12234 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 42s
+    Calls: 12233 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 42s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ Sqlite3Normalizer: 4s ago
+  ✅ PolygonDownloader: 4s ago
+  ✅ CrossOverDetector: 5s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+  ✓ Cross over status saved: SMA BELOW VWAP
+    Current: SMA=$568.05 | VWAP=$571.59
+✓ Cycle 12234 | Elapsed: 330.6min
+2025-08-19 22:32:02,635 - QQQTradingSystem - INFO - API GET /polygon/vwap - 200 (0.180s)
+2025-08-19 22:32:02,974 - QQQTradingSystem - WARNING - ⚠️  Grafana log send failed: 200
+[3J[H[2J[3J[H[2J🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:32:03 | Runtime: 05:30:44
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 27.4 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 44s
+    Calls: 24470 | Success: 100.0%
+    Avg Response: 0.153s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 44s
+    Calls: 12235 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 44s
+    Calls: 12234 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 44s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ Sqlite3Normalizer: 0s ago
+  ✅ PolygonDownloader: 0s ago
+  ✅ CrossOverDetector: 0s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+  ✓ Cross over status saved: SMA BELOW VWAP
+    Current: SMA=$568.05 | VWAP=$571.59
+✓ Cycle 12235 | Elapsed: 330.7min
+🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:32:05 | Runtime: 05:30:46
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 26.0 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 46s
+    Calls: 24470 | Success: 100.0%
+    Avg Response: 0.153s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 46s
+    Calls: 12235 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 46s
+    Calls: 12235 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 46s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ CrossOverDetector: 0s ago
+  ✅ Sqlite3Normalizer: 2s ago
+  ✅ PolygonDownloader: 2s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+2025-08-19 22:32:05,508 - QQQTradingSystem - INFO - API GET /polygon/vwap - 200 (0.166s)
+2025-08-19 22:32:06,013 - QQQTradingSystem - WARNING - ⚠️  Grafana log send failed: 200
+[3J[H[2J🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:32:07 | Runtime: 05:30:48
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 28.1 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 48s
+    Calls: 24472 | Success: 100.0%
+    Avg Response: 0.152s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 48s
+    Calls: 12236 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 48s
+    Calls: 12235 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 48s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ Sqlite3Normalizer: 1s ago
+  ✅ PolygonDownloader: 1s ago
+  ✅ CrossOverDetector: 2s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+  ✓ Cross over status saved: SMA BELOW VWAP
+    Current: SMA=$568.05 | VWAP=$571.59
+✓ Cycle 12236 | Elapsed: 330.8min
+2025-08-19 22:32:08,524 - QQQTradingSystem - INFO - API GET /polygon/vwap - 200 (0.168s)
+2025-08-19 22:32:08,868 - QQQTradingSystem - WARNING - ⚠️  Grafana log send failed: 200
+[3J[H[2J[3J[H[2J🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:32:09 | Runtime: 05:30:50
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 27.7 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 50s
+    Calls: 24474 | Success: 100.0%
+    Avg Response: 0.152s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 50s
+    Calls: 12237 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 50s
+    Calls: 12236 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 50s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ Sqlite3Normalizer: 0s ago
+  ✅ PolygonDownloader: 0s ago
+  ✅ CrossOverDetector: 1s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:32:11 | Runtime: 05:30:52
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 7.3 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 52s
+    Calls: 24474 | Success: 100.0%
+    Avg Response: 0.152s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 52s
+    Calls: 12237 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 52s
+    Calls: 12236 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 52s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ Sqlite3Normalizer: 2s ago
+  ✅ PolygonDownloader: 2s ago
+  ✅ CrossOverDetector: 3s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+  ✓ Cross over status saved: SMA BELOW VWAP
+    Current: SMA=$568.05 | VWAP=$571.59
+✓ Cycle 12237 | Elapsed: 330.8min
+2025-08-19 22:32:11,687 - QQQTradingSystem - INFO - API GET /polygon/vwap - 200 (0.176s)
+2025-08-19 22:32:12,022 - QQQTradingSystem - WARNING - ⚠️  Grafana log send failed: 200
+[3J[H[2J🔍 QQQ Trading System - Service Monitor
+================================================================================
+🕐 2025-08-19 22:32:13 | Runtime: 05:30:54
+================================================================================
+
+📊 SYSTEM OVERVIEW:
+  CPU Usage: 0.0%
+  Memory: 9.9 MB
+  Active Threads: 2
+  Database Size: 2.34 MB
+
+🔧 SERVICE STATUS:
+  ✅ PolygonDownloader
+    Status: ACTIVE
+    Uptime: 330m 54s
+    Calls: 24476 | Success: 100.0%
+    Avg Response: 0.152s
+
+  ✅ Sqlite3Normalizer
+    Status: ACTIVE
+    Uptime: 330m 54s
+    Calls: 12238 | Success: 100.0%
+    Avg Response: 0.004s
+
+  ✅ CrossOverDetector
+    Status: ACTIVE
+    Uptime: 330m 54s
+    Calls: 12237 | Success: 100.0%
+    Avg Response: 0.001s
+
+  📝 TradeSignalGenerator
+    Status: REGISTERED
+    Uptime: 330m 54s
+    Calls: 0 | Success: 0.0%
+    Avg Response: 0.000s
+
+
+🧵 THREAD INFORMATION:
+
+📈 RECENT ACTIVITY:
+  ✅ Sqlite3Normalizer: 1s ago
+  ✅ PolygonDownloader: 1s ago
+  ✅ CrossOverDetector: 2s ago
+
+================================================================================
+Press Ctrl+C to stop monitoring
+  ✓ Cross over status saved: SMA BELOW VWAP
+    Current: SMA=$568.05 | VWAP=$571.59
+✓ Cycle 12238 | Elapsed: 330.9min
+2025-08-19 22:32:14,992 - QQQTradingSystem - INFO - API GET /polygon/vwap - 200 (0.202s)
+2025-08-19 22:32:15,289 - QQQTradingSystem - WARNING - ⚠️  Grafana log send failed: 200
+[3J[H[2J[3J[H[2J
